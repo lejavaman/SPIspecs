@@ -1,0 +1,336 @@
+[DOCUMENT]
+TITLE: IRS Interlocking
+VERSION: 2.5
+DATE: 2026-06-27
+PREFIX: SPI-IL-
+OPTIONS:
+  NODE_IN_TOC: True
+METADATA:
+  AUTHOR: Christophe LIMBREE
+  REVIEWED_BY: Karin van de Plass, Aymeric Durant
+  APPROVED_BY: Odile Cornet
+
+[[SECTION]]
+TITLE: EZE state machine - details
+
+[TEXT]
+STATEMENT: >>>
+.. image:: _assets/EZE_FSM.png
+  :alt: EZE FSM
+  :class: image
+<<<
+
+[TEXT]
+STATEMENT: >>>
+The expected behaviour that has to be achieved by an EZE is formalized by means of a FSM above Figure.
+This FSM can be used to derive the variables needed at IL level to achieve the people protection functions.
+The states (1. to 4.) are represented as rectangles and the transitions as arrows.
+The ¬ symbol denotes a negation whereas the ∧ symbol denotes a conjunction (and).
+The states are defined in this section. The transitions are triggered by events like commands or train movements.
+In state 1, the EZE is not active (¬Active) and the IL does not protect it.
+In state 3, the EZE is active and is protected by the IL.
+In state 4, the EZE is active, a TPR is memorized, and the IL allows one train to run through it.
+The transitions are numbered as Tr2, Tr4, Tr5, Tr6, and Tr7.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Commands
+
+[REQUIREMENT]
+UID: SPI-IL-1
+STATUS: Draft
+TITLE: Activate protection
+STATEMENT: >>>
+The IL shall activate an EZE when the EZE is not active, a cmd.Act is received from the SPI, and the relevant route conditions are satisfied for the EZE type.
+<<<
+COMMENT: >>>
+Just to test the comments
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: EX3-REQ-001
+- TYPE: Parent
+  VALUE: EX3-REQ-002
+
+[REQUIREMENT]
+UID: SPI-IL-4
+TITLE: Temporary protection removal
+STATEMENT: >>>
+The TPR function, controlled through cmd.TPR, shall be used to grant passage to only one train through or towards an active EZE.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-5
+TITLE: Memorize TPR
+STATEMENT: >>>
+The IL shall memorize the TPR of an EZE when the EZE is in state 3 and a cmd.TPR is received from the SPI.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SPI-IL-4
+- TYPE: Parent
+  VALUE: SPI-IL-1
+
+[REQUIREMENT]
+UID: SPI-IL-6
+TITLE: Reset TPR
+STATEMENT: >>>
+The TPR of an EZE shall be reset according to the applicable reset condition for EZE type I, II, or III.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-7
+TITLE: Deactivate protection
+STATEMENT: >>>
+The IL shall deactivate an EZE when a cmd.deact is received from the SPI or a cmd.PO is received from the EBP.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-8
+TITLE: cmd.PO is vital
+STATEMENT: >>>
+The cmd.PO shall be treated as a vital command.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-9
+TITLE: cmd.PO per VIXL
+STATEMENT: >>>
+For the smartLock IL, one cmd.PO command shall be foreseen in each VIXL, and it shall deactivate all the EZE controlled by that VIXL.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Signals effect
+
+[REQUIREMENT]
+UID: SPI-IL-10
+TITLE: Type II access routes
+STATEMENT: >>>
+When an EZE of type II is active, the IL shall prevent all routes giving access to it from reaching the KR level.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-11
+TITLE: Type II automatic signals
+STATEMENT: >>>
+When an EZE of type II is active, the IL shall not close the automatic signals included in the BA for SPI reasons.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-12
+TITLE: Type I through routes
+STATEMENT: >>>
+When an EZE of type I is active, the IL shall prevent all routes running through it from reaching the KR level.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-13
+TITLE: Type III direct access
+STATEMENT: >>>
+When an EZE of type III is active, the IL shall keep all automatic signals giving direct access to it closed.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-14
+TITLE: Type III.A access routes
+STATEMENT: >>>
+If an EZE of type III.A is active, the IL shall prevent the routes giving access to it from reaching the KR level.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-16
+TITLE: Type II with TPR
+STATEMENT: >>>
+When the TPR is memorized for an EZE of type II, the IL shall allow the routes towards it to reach the KR level.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-17
+TITLE: Type I with TPR
+STATEMENT: >>>
+When the TPR is memorized for an EZE of type I, the IL shall allow the routes through it to reach the KR level.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-18
+TITLE: Multi-EZE routes
+STATEMENT: >>>
+If a route traverses several EZE, they shall all be inactive or active with a TPR memorized in order to allow it to reach the KR level.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-19
+TITLE: Type II automatic signals with TPR
+STATEMENT: >>>
+When the TPR is memorized for an EZE of type II, the IL shall not close the automatic signals protecting it for SPI reason.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-20
+TITLE: Type III.A with TPR
+STATEMENT: >>>
+When the TPR is memorized for an EZE of type III.A, the IL shall allow the routes towards it to reach the KR level.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Broadcast information
+
+[REQUIREMENT]
+UID: SPI-IL-21
+TITLE: Broadcast source
+STATEMENT: >>>
+The broadcasted information shall always be transmitted by the IL that handles the commands related to the EZE.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-22
+TITLE: EZE status broadcast
+STATEMENT: >>>
+The IL shall report the status of all the EZE cyclically or event-based to the SPI.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-23
+TITLE: Type I TVP information
+STATEMENT: >>>
+For each EZE of type I, the IL shall provide the TVP information covering the EZE to the SPI, and globalize it if the EZE is covered by more than one TVP segment.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-24
+TITLE: Type II TVP information
+STATEMENT: >>>
+For each EZE of type II, the IL shall provide the TVP information covering the EZE to the SPI, independent of direction of travel.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-25
+TITLE: Type II direction
+STATEMENT: >>>
+For each EZE of type II, the IL shall provide the corresponding direction of travel to the SPI by means of two Boolean information values.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-26
+TITLE: Type III application condition
+STATEMENT: >>>
+For each EZE of type III, the IL shall provide an application condition Boolean information that is TRUE only when the required home TVP and upstream track conditions are satisfied.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-27
+TITLE: Type III track sections
+STATEMENT: >>>
+The rules to define the number of track sections to be considered shall be taken from the design rules document.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-28
+TITLE: Type III announcement condition
+STATEMENT: >>>
+For each EZE of type III, the IL shall provide an announcement condition Boolean information that is TRUE only when the upstream track conditions are satisfied.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-29
+TITLE: Type III announcement rules
+STATEMENT: >>>
+The rules to define the number of track sections to be considered for each direction shall be defined in the design rules document.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-30
+TITLE: Type III area safe condition
+STATEMENT: >>>
+For each EZE of type III, the IL shall provide an area safe Boolean information that is TRUE only when the home TVP is clear and the upstream track conditions are satisfied.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Non-functional requirements
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Degraded modes
+
+[REQUIREMENT]
+UID: SPI-IL-33
+TITLE: Shutdown or disconnection
+STATEMENT: >>>
+In case of shutdown of the SPI or disconnection between the SPI and an IL, the IL shall not alter the state of the elementary protection zones as an automatic response.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-34
+TITLE: Startup state
+STATEMENT: >>>
+When the IL starts, all the elementary protection zones shall be in state 3 and the associated TPR shall be not memorized.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Performance
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Response time
+
+[REQUIREMENT]
+UID: SPI-IL-35
+TITLE: Activation time
+STATEMENT: >>>
+An EZE shall be activated in less than 3 seconds in the IL.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-36
+TITLE: TPR memorization time
+STATEMENT: >>>
+The memorization of a TPR of an EZE shall take place in less than 3 seconds in the IL.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-37
+TITLE: Broadcasting time
+STATEMENT: >>>
+The broadcasting of information shall take place in less than 3 seconds after a status update.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Capacity
+
+[REQUIREMENT]
+UID: SPI-IL-38
+TITLE: IR zone capacity
+STATEMENT: >>>
+An IL shall be capable to implement and manage an EZE for each IR zone.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-39
+TITLE: BA and platform capacity
+STATEMENT: >>>
+An IL shall be capable to implement and manage an EZE for each BA and each platform.
+<<<
+
+[REQUIREMENT]
+UID: SPI-IL-40
+TITLE: Section capacity
+STATEMENT: >>>
+An IL shall be capable to implement and manage an EZE for each section.
+<<<
+
+[[/SECTION]]
+

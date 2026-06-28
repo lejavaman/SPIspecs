@@ -1,0 +1,261 @@
+[DOCUMENT]
+TITLE: PSI SPI-IL Interface Definition SRS_int_IL_v2.5
+VERSION: 2.5
+DATE: 2026-06-28
+PREFIX: SPI-IL-
+OPTIONS:
+  NODE_IN_TOC: True
+METADATA:
+  AUTHOR: Dr. ir. LIMBREE Christophe
+  REVIEWED_BY: KARIN
+  APPROVED_BY: Moi
+
+[[SECTION]]
+TITLE: Interface requirements
+
+[REQUIREMENT]
+UID: rIL-001
+STATEMENT: Requirements apply to both SML and Simis-W interlockings.
+
+[REQUIREMENT]
+UID: rIL-002
+STATUS: Approved
+STATEMENT: >>>
+The SPI and the connected IL exchange binary telegrams structured in a data frame. 
+The telegrams will be exchanged cyclical for both the SML and the Simis-W IL. 
+<<<
+COMMENT: >>>
+Four types of binary data are exchanged:
+  - Telegram SPI - IL (1) Commands : data sent by the SPI to each IL in order to trigger a change of state of an EZE.
+  - Telegram IL - SPI Status :
+    - (2) Protection status: data sent by each IL to a SPI - status of each EZE (Active, ActiveTSR and TPR).
+    - (3) Conditions status : data sent by each IL to a SPI - status of variables related to TVP (Track Vacancy Proving) for an EZE of type I, 
+    direction of travel for an EZE of type II and ApCond, AnCond and AsCond for an EZE of type III.
+    - (4) Monitoring information (versions and alive): data sent by each IL to a SPI allowing to check the consistency of 
+    the configuration of both systems (SPI and IL) and the verification of the status of the IL (ALIVE). 
+<<<
+
+[REQUIREMENT]
+UID: rSPI-001
+STATEMENT: >>>
+The SPI system shall be connected to an IL through INFRABEL’s network, 
+based on standard 10Mb/s Half-Duplex Ethernet (see IEEE 802.3 & 802.2).
+<<<
+
+[REQUIREMENT]
+UID: rSPI-002
+STATEMENT: >>>
+The SPI-IL communication is based on a client-server relation. The SPI shall always act as the client.
+<<<
+
+[REQUIREMENT]
+UID: rSPI-003
+STATEMENT: Communication shall follow Euroradio+ based specification.
+
+[REQUIREMENT]
+UID: rSPI-004
+STATEMENT: Safe communications shall comply with Subset-037 and Subset-098.
+
+[REQUIREMENT]
+UID: rSPI-005
+STATEMENT: SPI shall use encryption key, ETCS type and ETCS_ID provided by INFRABEL.
+
+[REQUIREMENT]
+UID: rSPI-006
+STATEMENT: SPI shall use configuration data provided in XML.
+
+[REQUIREMENT]
+UID: rSPI-007
+STATEMENT: SPI shall disconnect on mismatch of key, ID or type.
+
+[REQUIREMENT]
+UID: rSPI-008
+STATEMENT: SPI shall integrate XML interface data into its configuration.
+
+[REQUIREMENT]
+UID: rSPI-009
+STATEMENT: Application layer shall support commands, status, conditions and monitoring exchange.
+
+[REQUIREMENT]
+UID: rIL-003
+STATEMENT: IL shall include interface version in telegram.
+
+[REQUIREMENT]
+UID: rSPI-010
+STATEMENT: SPI shall verify version consistency and disconnect if mismatch.
+
+[REQUIREMENT]
+UID: rSPI-012
+STATEMENT: SPI shall implement retry-based reconnection strategy.
+
+[REQUIREMENT]
+UID: rSPI-013
+STATEMENT: SPI and IL shall exchange telegrams every 336 ms.
+
+[REQUIREMENT]
+UID: rSPI-014
+STATEMENT: SPI shall maintain synchronization with IL.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Commands
+
+[REQUIREMENT]
+UID: rSPI-030
+STATEMENT: SPI shall send 4 command bits per protection zone.
+
+[REQUIREMENT]
+UID: rSPI-031
+STATEMENT: Command bits shall be pulsed for at least 3 seconds.
+
+[REQUIREMENT]
+UID: rIL-009
+STATEMENT: IL shall interpret 4 command bits per EZE.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Status and monitoring
+
+[REQUIREMENT]
+UID: rIL-010
+STATEMENT: IL shall send three bits representing EZE status.
+
+[REQUIREMENT]
+UID: rIL-012
+STATEMENT: IL shall exchange interface version number (0-255).
+
+[REQUIREMENT]
+UID: rIL-014
+STATEMENT: IL shall send ALIVE and SIM status flags.
+
+[REQUIREMENT]
+UID: rSPI-032
+STATEMENT: SPI shall determine IL status using ALIVE and SIM.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Availability
+
+[REQUIREMENT]
+UID: rSPI-019
+STATEMENT: Interface shall be redundant with independent IP links.
+
+[REQUIREMENT]
+UID: rIL-005
+STATEMENT: IL shall provide redundant independent IP connections.
+
+[REQUIREMENT]
+UID: rSPI-020
+STATEMENT: SPI shall detect interface failures.
+
+[REQUIREMENT]
+UID: rSPI-021
+STATEMENT: Failure of one IL shall not affect others.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Safety
+
+[REQUIREMENT]
+UID: rSPI-022
+STATEMENT: Interface shall meet defined safety level requirements.
+
+[REQUIREMENT]
+UID: rSPI-024
+STATEMENT: Data exchange shall comply with EN 50159 category 2.
+
+[REQUIREMENT]
+UID: rIL-006
+STATEMENT: Loss of communication shall not change protection state.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Performance
+
+[REQUIREMENT]
+UID: rSPI-026
+STATEMENT: SPI response time average 1s max 2s.
+
+[REQUIREMENT]
+UID: rIL-008
+STATEMENT: IL response time average 1s max 2s.
+
+[REQUIREMENT]
+UID: rNetwork-001
+STATEMENT: Network delay average 1ms max 50ms.
+
+[REQUIREMENT]
+UID: rSPI-027
+STATEMENT: Performance shall support up to 30 mobile users.
+
+[REQUIREMENT]
+UID: rSPI-028
+STATEMENT: Performance shall support up to 25 IL connections.
+
+[REQUIREMENT]
+UID: rSPI-029
+STATEMENT: Connection establishment shall be under 5 seconds.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Conditions status
+
+[REQUIREMENT]
+UID: rIL-016
+STATEMENT: IL shall send vacancy bit for EZE type I.
+
+[REQUIREMENT]
+UID: rIL-017
+STATEMENT: IL shall send vacancy bit for EZE type II.
+
+[REQUIREMENT]
+UID: rIL-018
+STATEMENT: IL shall send ApCond for EZE type III.
+
+[REQUIREMENT]
+UID: rIL-019
+STATEMENT: IL shall send AnCond for EZE type III.
+
+[REQUIREMENT]
+UID: rIL-020
+STATEMENT: IL shall send AsCond for EZE type III.
+
+[REQUIREMENT]
+UID: rIL-021
+STATEMENT: IL shall send travel direction bits VNS and CVT.
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Restart behavior
+
+[REQUIREMENT]
+UID: rIL-022
+STATEMENT: IL shall follow initialization sequence defined in Subset-037 and Subset-098.
+
+[REQUIREMENT]
+UID: rIL-023
+STATEMENT: IL shall accept SPI connection after startup.
+
+[REQUIREMENT]
+UID: rIL-025
+STATEMENT: IL shall signal readiness using ALIVE and SIM.
+
+[REQUIREMENT]
+UID: rSPI-033
+STATEMENT: SPI shall follow initialization sequence defined in Subset-037 and Subset-098.
+
+[REQUIREMENT]
+UID: rSPI-034
+STATEMENT: >>>
+At start-up, the SPI (client) shall initiate the connection to all the IL (servers) defined in its configuration.
+<<<
+
+[[/SECTION]]
+

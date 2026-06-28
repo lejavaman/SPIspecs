@@ -1,0 +1,72 @@
+[DOCUMENT]
+TITLE: SPI entry specs
+VERSION: 0.1
+DATE: 2026-06-27
+PREFIX: EX3-REQ-
+OPTIONS:
+  NODE_IN_TOC: True
+METADATA:
+  AUTHOR: Dr. ir. LIMBREE Christophe
+  REVIEWED_BY: Karin van de Plass, Aymeric Durant
+  APPROVED_BY: Odule Cornet
+
+[[SECTION]]
+TITLE: Section #1
+
+[REQUIREMENT]
+UID: EX3-REQ-4
+STATUS: Draft
+TITLE: Test intro by web
+STATEMENT: >>>
+Test introWWWEEEEBBB
+<<<
+
+[TEXT]
+STATEMENT: >>>
+Test Latex:
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Section #2
+
+[TEXT]
+STATEMENT: >>>
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Section #3
+
+[REQUIREMENT]
+UID: EX3-REQ-001
+TITLE: Requirement A
+STATEMENT: >>>
+The system shall do A.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: EX3-REQ-003
+
+[REQUIREMENT]
+UID: EX3-REQ-002
+STATUS: Draft
+TITLE: Requirement B
+STATEMENT: >>>
+The system shall do B.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: EX3-REQ-001
+
+[REQUIREMENT]
+UID: EX3-REQ-003
+TITLE: Requirement C
+STATEMENT: >>>
+The system shall do C. Référence au C retirée !!!
+<<<
+
+[[/SECTION]]
